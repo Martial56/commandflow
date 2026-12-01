@@ -1,0 +1,27 @@
+# Test à distance : adresse publique HTTPS temporaire (https://….trycloudflare.com) vers
+# l'application, par un tunnel Cloudflare sans compte ni port ouvert sur la box.
+#
+#   Lancer : docker compose -f docker-compose.yml -f docker-compose.tunnel.yml up -d
+#   Adresse : docker compose -f docker-compose.yml -f docker-compose.tunnel.yml logs tunnel
+#   Arrêter : docker compose -f docker-compose.yml -f docker-compose.tunnel.yml stop tunnel
+#             puis docker compose up -d (retour au serveur de développement normal)
+#
+# Pendant le tunnel : pas de mode débogage (ses pages d'erreur montrent la configuration) ;
+# les fichiers statiques sont servis par runserver --insecure (CSS compilé au préalable :
+# python manage.py tailwind build). Données de démonstration uniquement : le HTTPS se
+# termine chez Cloudflare. Voir README, « Faire tester à distance ».
+
+services:
+  web:
+    command: python manage.py runserver 0.0.0.0:8000 --insecure
+    environment:
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: ".trycloudflare.com,localhost,127.0.0.1"
+      DJANGO_CSRF_TRUSTED_ORIGINS: "https://*.trycloudflare.com"
+      DJANGO_DERRIERE_PROXY: "True"
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.10.7
+    command: tunnel --no-autoupdate --url http://web:8000
+    depends_on:
+      - web

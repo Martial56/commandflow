@@ -52,6 +52,27 @@ Le CSS (Tailwind, sans Node) est compilé au démarrage du conteneur `web`, puis
 docker compose exec web python manage.py tailwind build
 ```
 
+## Faire tester à distance (tunnel)
+
+Pour un testeur éloigné, sans hébergement : un tunnel Cloudflare donne une adresse publique HTTPS temporaire (`https://….trycloudflare.com`) vers l'application qui tourne sur ce poste. Sans compte Cloudflare ni port ouvert sur la box ; le HTTPS permet au téléphone d'installer l'application et d'utiliser la photo et le GPS.
+
+```bash
+# 1. Sauvegarder la base (le testeur travaille sur la base de développement)
+docker compose exec -T db pg_dump -U comandflow -d comandflow -Fc > sauvegardes/avant-tunnel-$(date +%Y%m%d-%H%M).dump
+# 2. Compiler le CSS, puis lancer avec le tunnel (sans mode débogage)
+docker compose exec web python manage.py tailwind build
+docker compose -f docker-compose.yml -f docker-compose.tunnel.yml up -d
+# 3. Lire l'adresse à communiquer
+docker compose -f docker-compose.yml -f docker-compose.tunnel.yml logs tunnel | grep trycloudflare.com
+# 4. Fin du test : couper le tunnel et revenir au serveur de développement
+docker compose -f docker-compose.yml -f docker-compose.tunnel.yml stop tunnel
+docker compose up -d
+```
+
+- L'application n'est joignable que tant que le poste et Docker sont allumés ; l'adresse change à chaque lancement.
+- Données de démonstration uniquement : le HTTPS se termine chez Cloudflare. Les comptes de `charger_demo` ont un mot de passe connu : couper le tunnel dès la fin du test.
+- Restaurer la base si besoin : `docker compose exec -T db pg_restore -U comandflow -d comandflow --clean < sauvegardes/<fichier>.dump`.
+
 ## Hooks pre-commit
 
 Les hooks (ruff, fins de ligne…) tournent dans le conteneur `web` : sous Windows, le contrôle

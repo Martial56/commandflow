@@ -40,3 +40,4 @@ node_modules/
 
 # Recette Playwright : traces des scénarios en échec
 /test-results/
+/sauvegardes/
