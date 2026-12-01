@@ -16,7 +16,9 @@ désactivation. Un prix modifié ne s'applique qu'aux nouvelles commandes (prix 
       </details>
     {% endif %}
   </div>
-  <div class="overflow-x-auto">
+  {% comment %}Défilement horizontal sur écran étroit seulement : ailleurs, il rognerait les fenêtres
+  « Modifier » et « Historique des prix » (positionnées sous la ligne).{% endcomment %}
+  <div class="max-md:overflow-x-auto">
     <table class="w-full min-w-[640px] text-sm">
       <thead>
         <tr class="text-left text-[13px] text-texte-secondaire">
