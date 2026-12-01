@@ -9,7 +9,7 @@ from clients.models import Adresse, Client
 from entreprises.parametres import creneaux
 from noyau.forms import FormulaireStyle
 
-from .models import Canal, arrondir_fcfa
+from .models import Canal, JourSemaine, arrondir_fcfa
 
 
 def libelle_client(client):
@@ -173,3 +173,35 @@ def valider_lignes(lignes):
         else:
             valides.append((ligne.produit, ligne.quantite))
     return valides
+
+
+class FormulaireModeleRecurrent(FormulaireStyle, forms.Form):
+    """En-tête d'une commande récurrente de la fiche client (lot B10, maquette 18) ; les
+    produits passent par `lire_lignes` (`produit_<i>`, `quantite_<i>`, `retirer_<i>`)."""
+
+    jours_semaine = forms.TypedMultipleChoiceField(
+        label="Jours de livraison",
+        choices=[(jour.value, jour.label.capitalize()) for jour in JourSemaine],
+        coerce=int,
+        widget=forms.CheckboxSelectMultiple,
+        error_messages={"required": "Cocher au moins un jour de livraison."},
+    )
+    creneau = forms.ChoiceField(label="Créneau")
+    adresse = forms.ModelChoiceField(
+        label="Adresse", queryset=Adresse.toutes_entreprises.none(), empty_label=None
+    )
+    date_debut = forms.DateField(
+        label="Début", widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
+    )
+    date_fin = forms.DateField(
+        label="Fin (facultative)",
+        required=False,
+        widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+    )
+
+    def __init__(self, *args, entreprise, client, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["creneau"].choices = [(c, c) for c in creneaux(entreprise)]
+        self.fields["adresse"].queryset = client.adresses.filter(actif=True)
+        self.fields["adresse"].label_from_instance = lambda a: f"{a.libelle} · {a.commune}"
+        self.fields["jours_semaine"].widget.attrs["class"] = "h-5 w-5"

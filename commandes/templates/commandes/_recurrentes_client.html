@@ -1,0 +1,64 @@
+{% load format_fr %}
+{% comment %}Bloc « Commandes récurrentes » de la fiche client (lot B10, maquette 18). Lecture seule sans
+le droit de modifier (Commercial : Q3 a).{% endcomment %}
+<section id="s-recurrentes" aria-labelledby="titre-recurrentes" class="carte flex flex-col gap-3 text-sm">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h3 id="titre-recurrentes" class="text-base font-semibold">Commandes récurrentes</h3>
+    {% if nouveau_modele %}
+      <details class="w-full sm:w-auto" {% if nouveau_modele_ouvert %}open{% endif %}>
+        <summary class="inline-flex h-9 cursor-pointer list-none items-center rounded-md border border-lien bg-white px-3 text-[13px] text-lien">+ Ajouter une commande récurrente</summary>
+        <div class="mt-2">
+          {% url 'client_recurrente_ajouter' client.pk as action %}
+          {% include "commandes/_formulaire_recurrente.html" with formulaire=nouveau_modele saisies=nouvelles_lignes action=action titre="Nouvelle commande récurrente" bouton="Ajouter la commande récurrente" cle="nouveau-modele" retirable=False %}
+        </div>
+      </details>
+    {% endif %}
+  </div>
+  <p class="text-[13px] text-texte-secondaire">Chaque veille, une commande « À confirmer » est générée pour les jours cochés (écran Récurrentes). Un changement vaut pour les prochaines générations ; une commande déjà générée se corrige dans l'écran Récurrentes.</p>
+  {% for modele in modeles_recurrents %}
+    <div class="flex flex-col gap-2 rounded-lg border border-trait px-3.5 py-3 {% if not modele.actif %}text-texte-secondaire{% endif %}" data-modele="{{ modele.pk }}">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-semibold">{{ modele.libelle_jours }} · {{ modele.creneau }}</span>
+          <span class="text-[13px] text-texte-secondaire">{{ modele.adresse.libelle }} · {{ modele.adresse.commune }} · {% if modele.date_fin %}du {{ modele.date_debut|date:"d/m/Y" }} au {{ modele.date_fin|date:"d/m/Y" }}{% else %}depuis le {{ modele.date_debut|date:"d/m/Y" }}, sans fin{% endif %}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          {% if modele.actif %}
+            <span class="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[13px] text-[#166534]">Active</span>
+          {% else %}
+            <span class="rounded-full bg-[#E7E3DA] px-2 py-0.5 text-[13px] text-[#3D3A34]">Désactivée</span>
+          {% endif %}
+          {% if peut_modifier_recurrentes %}
+            {% if modele.actif %}
+              <form method="post" action="{% url 'client_recurrente_desactiver' modele.pk %}" onsubmit="return confirm('Désactiver cette commande récurrente ? Plus aucune commande ne sera générée.')">{% csrf_token %}<button type="submit" class="h-9 cursor-pointer rounded-md border border-alerte-bordure bg-white px-3 text-[13px] text-alerte">Désactiver</button></form>
+            {% else %}
+              <form method="post" action="{% url 'client_recurrente_reactiver' modele.pk %}">{% csrf_token %}<button type="submit" class="h-9 cursor-pointer rounded-md border border-lien bg-white px-3 text-[13px] text-lien">Réactiver</button></form>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+      <table class="w-full text-sm">
+        <thead><tr class="text-left text-[13px] text-texte-secondaire"><th class="py-1 font-medium">Produit</th><th class="py-1 text-right font-medium">Quantité</th></tr></thead>
+        <tbody>
+          {% for ligne in modele.lignes_actives %}
+            <tr><td class="border-t border-[#EFECE6] py-1">{{ ligne.produit.nom }}</td><td class="border-t border-[#EFECE6] py-1 text-right font-mono">{{ ligne.quantite|quantite }}</td></tr>
+          {% endfor %}
+          {% for ligne in modele.lignes_retirees %}
+            <tr class="text-texte-secondaire"><td class="border-t border-[#EFECE6] py-1"><s>{{ ligne.produit.nom }}</s> · retiré</td><td class="border-t border-[#EFECE6] py-1 text-right font-mono"><s>{{ ligne.quantite|quantite }}</s></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if modele.formulaire %}
+        <details {% if modele.ouvert %}open{% endif %}>
+          <summary class="inline-flex h-9 cursor-pointer list-none items-center rounded-md border border-bordure bg-white px-3 text-[13px] text-encre">Modifier</summary>
+          <div class="mt-2">
+            {% url 'client_recurrente_modifier' modele.pk as action %}
+            {% include "commandes/_formulaire_recurrente.html" with formulaire=modele.formulaire saisies=modele.saisies action=action titre="Modifier la commande récurrente" bouton="Enregistrer" cle=modele.pk|stringformat:"s" retirable=True %}
+          </div>
+        </details>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p class="text-texte-secondaire">Aucune commande récurrente.</p>
+  {% endfor %}
+</section>

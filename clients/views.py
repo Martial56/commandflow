@@ -62,13 +62,23 @@ def liste(request):
 @login_required
 def detail(request, pk):
     _exiger(request, "clients.voir_client")
-    client = get_object_or_404(Client, pk=pk)
-    return _rendre(
+    return afficher_fiche(request, get_object_or_404(Client, pk=pk))
+
+
+def afficher_fiche(request, client, *, en_erreur=None, status=200):
+    """Fiche du client, avec ses commandes récurrentes (lot B10) ; `en_erreur` rouvre le
+    formulaire de commande récurrente refusé."""
+    from commandes.views_modeles import bloc_recurrentes
+
+    reponse = _rendre(
         request,
         client=client,
         adresses=client.adresses.filter(actif=True),
         contacts=client.contacts.all(),
+        **bloc_recurrentes(request, client, en_erreur=en_erreur),
     )
+    reponse.status_code = status
+    return reponse
 
 
 @login_required

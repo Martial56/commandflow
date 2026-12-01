@@ -1,0 +1,58 @@
+{% comment %}Formulaire d'une commande récurrente (maquette 18) : `formulaire` (FormulaireModeleRecurrent),
+`saisies` (lignes produit et quantité), `action`, `titre`, `bouton`, `cle` (préfixe des identifiants),
+`retirable` (case « Retirer » sur les produits existants). « + Une ligne de plus » ajoute une ligne
+vide (Alpine), lue comme les autres par `lire_lignes`.{% endcomment %}
+<form method="post" action="{{ action }}" class="flex flex-col gap-3 rounded-lg border-2 border-lien bg-[#FBFAF7] p-3.5 text-left" x-data="{ ajouts: [] }">
+  {% csrf_token %}
+  <span class="font-semibold">{{ titre }}</span>
+  {% for erreur in formulaire.non_field_errors %}<p role="alert" class="rounded-md border border-alerte-bordure bg-alerte-fond px-3 py-2 text-sm text-alerte">{{ erreur }}</p>{% endfor %}
+  <fieldset class="flex flex-col gap-1.5">
+    <legend class="mb-1.5 text-[13px] font-medium">Jours de livraison *</legend>
+    <div class="flex flex-wrap gap-x-4 gap-y-2">
+      {% for case in formulaire.jours_semaine %}
+        <label class="flex min-h-9 items-center gap-1.5 text-sm">{{ case.tag }} {{ case.choice_label }}</label>
+      {% endfor %}
+    </div>
+    {% for erreur in formulaire.jours_semaine.errors %}<p class="text-sm text-alerte">{{ erreur }}</p>{% endfor %}
+  </fieldset>
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {% include "composants/champ.html" with champ=formulaire.creneau %}
+    {% include "composants/champ.html" with champ=formulaire.adresse %}
+    {% include "composants/champ.html" with champ=formulaire.date_debut %}
+    {% include "composants/champ.html" with champ=formulaire.date_fin %}
+  </div>
+  <div class="flex flex-col gap-1.5">
+    <span class="text-[13px] font-medium">Produits habituels *</span>
+    {% for ligne in saisies %}
+      <div class="flex flex-wrap items-center gap-2" data-ligne>
+        <label for="{{ cle }}-produit-{{ ligne.index }}" class="sr-only">Produit</label>
+        <select id="{{ cle }}-produit-{{ ligne.index }}" name="produit_{{ ligne.index }}" class="champ h-11 min-w-48 flex-1">
+          <option value="">Ajouter un produit…</option>
+          {% if ligne.produit and not ligne.produit.actif %}<option value="{{ ligne.produit.pk }}" selected>{{ ligne.produit.nom }} (retiré du catalogue)</option>{% endif %}
+          {% for produit in produits_actifs %}
+            <option value="{{ produit.pk }}" {% if ligne.produit and produit.pk == ligne.produit.pk %}selected{% endif %}>{{ produit.nom }}</option>
+          {% endfor %}
+        </select>
+        <label for="{{ cle }}-quantite-{{ ligne.index }}" class="sr-only">Quantité</label>
+        <input id="{{ cle }}-quantite-{{ ligne.index }}" name="quantite_{{ ligne.index }}" value="{{ ligne.quantite_texte }}" placeholder="Qté" inputmode="decimal" class="champ h-11 w-24 text-right font-mono">
+        {% if retirable and ligne.produit %}
+          <label class="flex min-h-9 items-center gap-1.5 text-[13px]"><input type="checkbox" name="retirer_{{ ligne.index }}" value="1" class="h-5 w-5"> Retirer</label>
+        {% endif %}
+        {% if ligne.erreur %}<p class="w-full text-sm text-alerte">{{ ligne.erreur }}</p>{% endif %}
+      </div>
+    {% endfor %}
+    <template x-for="i in ajouts" :key="i">
+      <div class="flex flex-wrap items-center gap-2" data-ligne>
+        <select :name="'produit_' + i" :aria-label="'Produit'" class="champ h-11 min-w-48 flex-1">
+          <option value="">Ajouter un produit…</option>
+          {% for produit in produits_actifs %}<option value="{{ produit.pk }}">{{ produit.nom }}</option>{% endfor %}
+        </select>
+        <input :name="'quantite_' + i" aria-label="Quantité" placeholder="Qté" inputmode="decimal" class="champ h-11 w-24 text-right font-mono">
+      </div>
+    </template>
+    <button type="button" class="min-h-9 cursor-pointer self-start text-[13px] text-lien underline" x-on:click="ajouts.push(1000 + ajouts.length)">+ Une ligne de plus</button>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <button type="submit" class="h-11 cursor-pointer rounded-md bg-lien px-4 font-semibold text-white hover:bg-lien-survol">{{ bouton }}</button>
+  </div>
+</form>
