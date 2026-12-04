@@ -41,3 +41,6 @@ node_modules/
 # Recette Playwright : traces des scénarios en échec
 /test-results/
 /sauvegardes/
+
+# Guide d'utilisation : produit par generer_guide (sources dans docs/guide/), trop gros pour git.
+/docs/guide-utilisation.pdf

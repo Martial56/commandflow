@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ComandFlow · Guide d'utilisation</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<section class="couverture">
+  <div class="marque">ComandFlow</div>
+  <div class="titre">Guide d'utilisation</div>
+  <div class="sous-titre">Commandes, production, chargement, livraisons, facturation et encaissements : le mode d'emploi de chaque poste, écran par écran.</div>
+  <div class="bas">Mie Doré · édition du {{ date }}</div>
+</section>
+
+<nav class="sommaire">
+  <h2>Sommaire</h2>
+  <ol>
+    <li class="chapitre"><a href="#prise-en-main">1. Prise en main</a></li>
+    <li class="section"><a href="#connexion">Se connecter</a></li>
+    <li class="section"><a href="#premiere-connexion">Première connexion et mot de passe</a></li>
+    <li class="section"><a href="#code">Code de vérification (Direction, Comptabilité)</a></li>
+    <li class="section"><a href="#telephone">Installer l'application sur le téléphone</a></li>
+    <li class="section"><a href="#notifications">Notifications</a></li>
+    <li class="chapitre"><a href="#circuit">2. Le circuit d'une commande</a></li>
+    <li class="chapitre"><a href="#commandes">3. Commandes</a></li>
+    <li class="section"><a href="#liste-commandes">La liste des commandes</a></li>
+    <li class="section"><a href="#nouvelle-commande">Saisir une commande</a></li>
+    <li class="section"><a href="#fiche-commande">La fiche d'une commande</a></li>
+    <li class="section"><a href="#demandes">Modifications, annulations et urgences</a></li>
+    <li class="chapitre"><a href="#recurrentes">4. Commandes récurrentes</a></li>
+    <li class="chapitre"><a href="#clients">5. Clients</a></li>
+    <li class="chapitre"><a href="#production">6. Production</a></li>
+    <li class="chapitre"><a href="#tournees">7. Tournées et chargement</a></li>
+    <li class="section"><a href="#creer-tournee">Créer une tournée et affecter les commandes</a></li>
+    <li class="section"><a href="#controle">Contrôle du chargement (préparation)</a></li>
+    <li class="section"><a href="#ecarts">Écarts et exceptions</a></li>
+    <li class="chapitre"><a href="#chauffeur">8. Le chauffeur sur son téléphone</a></li>
+    <li class="section"><a href="#reception">Recevoir le chargement et partir</a></li>
+    <li class="section"><a href="#livrer">Livrer un client</a></li>
+    <li class="section"><a href="#partielle-echec">Livraison partielle, retour, échec</a></li>
+    <li class="section"><a href="#urgence">Une urgence pendant la tournée</a></li>
+    <li class="section"><a href="#suivi">Le suivi au bureau</a></li>
+    <li class="chapitre"><a href="#facturation">9. Facturation</a></li>
+    <li class="chapitre"><a href="#paiements">10. Paiements et créances</a></li>
+    <li class="chapitre"><a href="#tableau">11. Tableau de bord</a></li>
+    <li class="chapitre"><a href="#parametres">12. Paramètres</a></li>
+    <li class="chapitre"><a href="#roles">13. Qui fait quoi, questions fréquentes</a></li>
+  </ol>
+</nav>
+
+<!-- ======================================================================== -->
+<h1 id="prise-en-main">1. Prise en main</h1>
+
+<p>ComandFlow s'utilise dans un navigateur, au bureau sur un ordinateur, et sur le terrain sur un téléphone. Chaque personne a un compte personnel et un <strong>rôle</strong> (Direction, Gestionnaire, Commercial, Production, Préparation, Chauffeur, Facturation, Comptabilité, Prestataire) : le rôle décide des écrans proposés et des actions permises. Toute action est enregistrée avec son auteur et son heure.</p>
+
+<h2 id="connexion">Se connecter</h2>
+<p>Ouvrez l'adresse de ComandFlow communiquée par votre responsable. Saisissez votre <strong>numéro de téléphone</strong> (ou votre e-mail) et votre mot de passe, puis <strong>Se connecter</strong>. Le numéro peut s'écrire avec ou sans l'indicatif : <span class="mono">07 00 00 00 06</span> et <span class="mono">+225 07 00 00 00 06</span> sont reconnus.</p>
+<div class="telephones">
+  <figure style="flex-basis: 10.5cm"><img style="width: 10.5cm" src="captures/connexion.png"><figcaption>Au bureau</figcaption></figure>
+  <figure><img src="captures/connexion-telephone.png"><figcaption>Sur le téléphone</figcaption></figure>
+</div>
+<p>Selon votre rôle, vous arrivez sur votre écran de travail : le tableau de bord pour la Direction, le Gestionnaire et le Commercial ; la production ; le contrôle du chargement ; « Ma tournée » pour un chauffeur ; la facturation ; les paiements pour la Comptabilité.</p>
+<div class="attention">Après 5 mots de passe erronés, le compte est bloqué 15 minutes. Mot de passe oublié : demandez à votre gestionnaire de le réinitialiser (chapitre 12).</div>
+
+<h2 id="premiere-connexion">Première connexion et mot de passe</h2>
+<p>Votre compte est créé par la Direction ou le Gestionnaire, qui vous remet un <strong>mot de passe provisoire</strong>. À la première connexion, ComandFlow vous demande aussitôt de le remplacer par un mot de passe personnel : saisissez le mot de passe provisoire, puis deux fois le nouveau. Tant que ce n'est pas fait, aucun autre écran ne s'ouvre.</p>
+<div class="telephones"><figure><img src="captures/mot-de-passe-a-changer.png"><figcaption>Mot de passe provisoire à remplacer</figcaption></figure></div>
+
+<h2 id="code">Code de vérification (Direction, Comptabilité)</h2>
+<p>Les comptes Direction et Comptabilité sont protégés par un second facteur. À la première connexion, ComandFlow affiche un code QR à scanner avec une application d'authentification (Google Authenticator, Microsoft Authenticator…). Ensuite, à chaque connexion, saisissez le code à 6 chiffres affiché par cette application.</p>
+<figure class="bureau"><img src="captures/code-de-verification.png"><figcaption>Saisie du code de vérification après le mot de passe</figcaption></figure>
+<div class="astuce">Téléphone perdu ou changé : la Direction réinitialise le compte depuis Paramètres ; le code est effacé et se réactive à la connexion suivante.</div>
+
+<h2 id="telephone">Installer l'application sur le téléphone</h2>
+<p>Sur le téléphone, ComandFlow s'installe comme une application, sans magasin d'applications : ouvrez l'adresse dans Chrome, puis menu <strong>⋮ → Installer l'application</strong> (ou « Ajouter à l'écran d'accueil »). L'icône ComandFlow apparaît sur l'écran d'accueil et l'application s'ouvre en plein écran. Autorisez l'accès à la <strong>position</strong> et à l'<strong>appareil photo</strong> quand le téléphone le demande : ils servent aux preuves de livraison.</p>
+
+<h2 id="notifications">Notifications</h2>
+<p>La cloche <strong>🔔 Notifications</strong> (en bas du menu au bureau, en haut de l'écran sur le téléphone) porte le nombre de messages non lus : demandes à décider, décisions prises sur vos demandes, échecs de livraison, retards, résumé du jour, nouvelle tournée confiée… Un clic sur une notification la marque lue et ouvre l'écran où la traiter.</p>
+<div class="telephones">
+  <figure style="flex-basis: 10.5cm"><img style="width: 10.5cm" src="captures/notifications.png"><figcaption>Au bureau</figcaption></figure>
+  <figure><img src="captures/notifications-telephone.png"><figcaption>Sur le téléphone</figcaption></figure>
+</div>
+<p>Les pastilles du menu signalent aussi ce qui attend : commandes à confirmer, alertes de production, demandes sur les tournées, documents à traiter.</p>
+
+<!-- ======================================================================== -->
+<h1 id="circuit">2. Le circuit d'une commande</h1>
+<p>La commande est le fil conducteur : chaque étape est faite par la bonne personne, sur son écran, et la commande change de statut toute seule.</p>
+<div class="circuit">
+  <span>Brouillon</span><b>→</b><span>À confirmer</span><b>→</b><span>À planifier</span><b>→</b><span>En préparation</span><b>→</b><span>Prête au chargement</span><b>→</b><span>En livraison</span><b>→</b><span>Livrée</span>
+</div>
+<table>
+  <tr><th>Étape</th><th>Qui</th><th>Écran</th></tr>
+  <tr><td>Saisie de la commande (WhatsApp, téléphone, sur place, commercial)</td><td>Commercial, Gestionnaire</td><td>Commandes</td></tr>
+  <tr><td>Confirmation avec le client</td><td>Commercial, Gestionnaire</td><td>Fiche de la commande ; Récurrentes</td></tr>
+  <tr><td>Plan de production : quantités regroupées par produit, validation</td><td>Production, Gestionnaire</td><td>Production</td></tr>
+  <tr><td>Saisie des fournées, commandes prêtes</td><td>Production</td><td>Production (téléphone)</td></tr>
+  <tr><td>Tournée : création, affectation des commandes</td><td>Gestionnaire</td><td>Tournées</td></tr>
+  <tr><td>Comptage du chargement, écarts</td><td>Préparation</td><td>Contrôle du chargement (téléphone)</td></tr>
+  <tr><td>Réception du chargement, départ, livraisons et preuves</td><td>Chauffeur, prestataire</td><td>Ma tournée (téléphone)</td></tr>
+  <tr><td>Document de facturation (FNE ou autre)</td><td>Facturation</td><td>Facturation</td></tr>
+  <tr><td>Encaissement, créances, relevés</td><td>Comptabilité</td><td>Paiements</td></tr>
+</table>
+<p>Autres statuts : <strong>Partiellement livrée</strong> (un reliquat reste à livrer), <strong>En anomalie</strong> (livraison en échec, à reporter ou abandonner) et <strong>Annulée</strong>. Une commande n'est jamais supprimée : elle est annulée avec un motif, et son historique reste consultable.</p>
+
+<!-- ======================================================================== -->
+<h1 id="commandes">3. Commandes</h1>
+
+<h2 id="liste-commandes">La liste des commandes</h2>
+<p>Le menu <strong>Commandes</strong> liste toutes les commandes. Les onglets filtrent par étape (À confirmer, En préparation, En livraison…) avec leur nombre ; la recherche trouve un numéro, un client ou un téléphone ; on filtre aussi par date de livraison, canal ou urgence.</p>
+<figure class="bureau"><img src="captures/commandes-liste.png"><figcaption>Liste des commandes</figcaption></figure>
+
+<h2 id="nouvelle-commande">Saisir une commande</h2>
+<ol class="etapes">
+  <li><strong>+ Nouvelle commande</strong>, puis choisissez le <strong>client</strong> dans la liste : ses adresses de livraison se chargent, l'adresse par défaut est proposée.</li>
+  <li>Indiquez le <strong>canal de réception</strong>, la <strong>date de livraison</strong> et le <strong>créneau</strong>. Cochez <strong>Commande urgente</strong> si besoin (elle sera validée par un responsable).</li>
+  <li>Ajoutez les produits et quantités (<strong>+ Ajouter un produit</strong>) : prix et total se calculent à chaque ligne. Le prix est celui du catalogue au jour de la saisie ; il ne changera plus pour cette commande.</li>
+  <li>Joignez si utile le bon de commande ou la capture WhatsApp, et les instructions de livraison.</li>
+  <li><strong>Soumettre pour confirmation</strong> (ou <strong>Enregistrer le brouillon</strong> pour finir plus tard). La commande reçoit son numéro, par exemple <span class="mono">CMD-2026-000123</span>.</li>
+</ol>
+<figure class="bureau"><img src="captures/commande-nouvelle.png"><figcaption>Saisie d'une commande : le total est recalculé à chaque ligne</figcaption></figure>
+
+<h2 id="fiche-commande">La fiche d'une commande</h2>
+<p>Un clic sur un numéro ouvre la fiche : client, adresse, créneau, lignes, montant, pièces jointes, et les actions permises à votre rôle à ce stade. Pour une commande <strong>À confirmer</strong>, confirmez après accord du client avec <strong>Confirmer avec le client</strong> (une note facultative garde la trace de l'échange) : la commande entre aussitôt dans le plan de production de sa date.</p>
+<figure class="bureau"><img src="captures/commande-fiche-a-confirmer.png"><figcaption>Commande soumise, à confirmer avec le client</figcaption></figure>
+<p>Le bloc <strong>Historique</strong> retrace tout : création, confirmation, demandes et décisions, chargement, départ, livraison, avec l'auteur et l'heure de chaque événement.</p>
+<figure class="bureau"><img src="captures/commande-fiche-confirmee.png"><figcaption>Commande confirmée et son historique</figcaption></figure>
+
+<h2 id="demandes">Modifications, annulations et urgences</h2>
+<ul>
+  <li><strong>Avant la confirmation</strong>, la commande se modifie ou s'annule librement.</li>
+  <li><strong>Après la confirmation</strong>, une modification (adresse, date, créneau, quantités) ou une annulation devient une <strong>demande</strong>, avec un motif, que la Direction ou le Gestionnaire accepte ou refuse. L'auteur d'une demande ne peut pas la décider lui-même ; il est notifié de la décision.</li>
+  <li>Une <strong>commande urgente</strong> crée automatiquement une demande de validation ; elle porte le repère « URGENTE » dans la liste.</li>
+  <li>Une commande déjà dans une tournée ne se modifie plus et ne s'annule plus : voir le chapitre 8 pour les urgences pendant la tournée.</li>
+</ul>
+
+<!-- ======================================================================== -->
+<h1 id="recurrentes">4. Commandes récurrentes</h1>
+<p>Un client qui commande les mêmes produits certains jours (un hôtel, un restaurant) a une <strong>commande récurrente</strong> : chaque veille, à l'heure réglée dans Paramètres (18 h par défaut), ComandFlow génère pour lui une commande <strong>À confirmer</strong> pour le lendemain.</p>
+
+<h2>Créer et modifier une commande récurrente</h2>
+<p>Depuis la <strong>fiche du client</strong> (Direction, Gestionnaire), bloc <strong>Commandes récurrentes</strong> :</p>
+<ol class="etapes">
+  <li><strong>+ Ajouter une commande récurrente</strong> : cochez les jours de livraison, choisissez le créneau, l'adresse, la date de début et, si besoin, de fin.</li>
+  <li>Ajoutez les produits habituels et leurs quantités (<strong>+ Une ligne de plus</strong> pour un produit supplémentaire), puis <strong>Ajouter la commande récurrente</strong>.</li>
+  <li>Pour changer, <strong>Modifier</strong> : jours, créneau, quantités ; cochez <strong>Retirer</strong> pour enlever un produit (il reste visible, barré).</li>
+  <li><strong>Désactiver</strong> arrête la génération ; <strong>Réactiver</strong> la reprend.</li>
+</ol>
+<figure class="bureau"><img src="captures/client-recurrente-nouvelle.png"><figcaption>Nouvelle commande récurrente depuis la fiche du client</figcaption></figure>
+<figure class="bureau"><img src="captures/client-fiche-recurrentes.png"><figcaption>La carte « Récurrence » et le bloc des commandes récurrentes</figcaption></figure>
+<figure class="bureau"><img src="captures/client-recurrente-modifier.png"><figcaption>Modifier : la case « Retirer » enlève un produit, qui reste visible barré</figcaption></figure>
+<div class="astuce">Un changement vaut pour les prochaines générations. Une commande déjà générée ne change pas : corrigez-la dans l'écran Récurrentes ou sur sa fiche. Le Commercial voit les commandes récurrentes sans pouvoir les modifier.</div>
+
+<h2>Confirmer les récurrentes du lendemain</h2>
+<p>Le menu <strong>Récurrentes</strong> liste les commandes générées pour une date, avec le compteur « confirmées / générées ». Cochez les lignes (ou <strong>Tout sélectionner</strong>) puis <strong>Confirmer la sélection</strong>. Un client qui ne veut rien ce jour-là : <strong>Marquer « pas de livraison »</strong>. Une récurrente non confirmée à l'heure limite reste à confirmer et une alerte est envoyée ; elle n'entre pas dans le plan de production tant qu'elle n'est pas confirmée.</p>
+<figure class="bureau"><img src="captures/recurrentes-a-confirmer.png"><figcaption>Récurrentes générées, à confirmer</figcaption></figure>
+
+<!-- ======================================================================== -->
+<h1 id="clients">5. Clients</h1>
+<p>Le menu <strong>Clients</strong> liste les clients à gauche (recherche par nom, téléphone ou code) et affiche la fiche du client choisi : catégorie, conditions de paiement, récurrence, coordonnées, contacts, adresses de livraison et commandes récurrentes. Depuis la fiche : <strong>Nouvelle commande</strong>, <strong>Relevé de compte</strong>, <strong>Modifier</strong>, <strong>Désactiver</strong>.</p>
+<figure class="bureau"><img src="captures/client-fiche.png"><figcaption>Fiche d'un client</figcaption></figure>
+<h2>Créer un client</h2>
+<p><strong>+ Nouveau</strong> : nom, catégorie (restaurant, supermarché, particulier, revendeur, entreprise, événement), téléphone, conditions de paiement, puis l'adresse de livraison et le contact principal. Le numéro saisi sans indicatif reçoit +225. Si un client du même nom et du même téléphone existe déjà, ComandFlow le signale avant de créer un doublon.</p>
+<figure class="bureau"><img src="captures/client-nouveau.png"><figcaption>Création d'un client</figcaption></figure>
+<div class="astuce">Un client n'est jamais supprimé : désactivé, il n'est plus proposé dans les nouvelles commandes, mais son historique reste. Une adresse peut avoir des consignes et une position GPS, utiles au chauffeur.</div>
+
+<!-- ======================================================================== -->
+<h1 id="production">6. Production</h1>
+<h2>Le plan de production</h2>
+<p>Le menu <strong>Production</strong> présente, pour une date de livraison, le plan qui regroupe toutes les commandes confirmées par produit : <strong>commandé</strong>, <strong>à produire</strong> (ajustable, par exemple pour une marge), <strong>produit</strong>, <strong>réservé</strong>, <strong>disponible</strong> et <strong>manque</strong>. Ajustez « à produire » si besoin, puis <strong>Valider le plan</strong>.</p>
+<figure class="bureau"><img src="captures/production-plan-a-valider.png"><figcaption>Plan regroupé par produit, avant validation</figcaption></figure>
+<h2>Saisir les fournées sur le téléphone</h2>
+<p>Chaque équipe enregistre ses fournées au fur et à mesure : quantité (boutons + pour aller vite), numéro de lot, puis <strong>Enregistrer</strong>. Les saisies de plusieurs équipes s'additionnent ; une saisie n'est jamais modifiée, seulement annulée avec un motif.</p>
+<div class="telephones">
+  <figure><img src="captures/production-saisie-telephone.png"><figcaption>Nouvelle fournée</figcaption></figure>
+  <figure><img src="captures/production-saisies-telephone.png"><figcaption>Dernières saisies des équipes</figcaption></figure>
+</div>
+<h2>Suivre les manques</h2>
+<p>Le responsable voit en direct ce qui manque : une alerte « Production insuffisante » liste les produits concernés. Quand la production est faite, <strong>Marquer les commandes prêtes</strong> fait passer les commandes servies « Prête au chargement » ; celles qui ne peuvent pas l'être faute de disponible sont signalées au Gestionnaire.</p>
+<figure class="bureau"><img src="captures/production-plan-manque.png"><figcaption>Manques visibles produit par produit</figcaption></figure>
+<div class="astuce">Une commande modifiée ou annulée après la validation du plan recalcule les besoins et affiche l'alerte « changé depuis la validation ».</div>
+
+<!-- ======================================================================== -->
+<h1 id="tournees">7. Tournées et chargement</h1>
+<h2 id="creer-tournee">Créer une tournée et affecter les commandes</h2>
+<p>Le menu <strong>Tournées</strong> (Gestionnaire) montre, pour une date, les commandes prêtes <strong>À affecter</strong> et les tournées. <strong>+ Nouvelle tournée</strong> : choisissez le chauffeur (ou le prestataire) et le véhicule. Puis, pour chaque commande, <strong>Affecter à…</strong> la tournée voulue. <strong>Proposer l'ordre</strong> classe les arrêts par créneau et par commune ; les flèches ↑ ↓ ajustent l'ordre.</p>
+<figure class="bureau"><img src="captures/tournees-affectation.png"><figcaption>Tournée créée, commandes affectées</figcaption></figure>
+
+<h2 id="controle">Contrôle du chargement (préparation)</h2>
+<p>Sur son téléphone, la personne de la préparation ouvre <strong>Contrôle du chargement</strong>, choisit l'arrêt et compte chaque produit : cocher une ligne reprend la quantité attendue (« Conforme »). Quand tout est compté, <strong>Valider le chargement</strong> passe à l'arrêt suivant.</p>
+<div class="telephones">
+  <figure><img src="captures/chargement-liste-telephone.png"><figcaption>Les arrêts à préparer</figcaption></figure>
+  <figure><img src="captures/chargement-controle-telephone.png"><figcaption>Comptage : lignes conformes</figcaption></figure>
+  <figure><img src="captures/chargement-ecart-telephone.png"><figcaption>Quantité différente : écart signalé</figcaption></figure>
+</div>
+
+<h2 id="ecarts">Écarts et exceptions</h2>
+<p>Si la quantité préparée diffère, saisissez-la : l'écart s'affiche (par exemple « Écart -30 »). Choisissez le motif, ajoutez un commentaire et <strong>Signaler l'écart au gestionnaire</strong>. Tant que l'écart n'est pas accepté, le chauffeur ne peut pas partir. Au bureau, la Direction ou le Gestionnaire <strong>Accepte</strong> ou <strong>Refuse</strong> l'exception depuis l'écran Tournées ; une fois acceptée, la quantité réduite devient celle à livrer.</p>
+<figure class="bureau"><img src="captures/tournees-ecart-a-decider.png"><figcaption>Écart de chargement à décider</figcaption></figure>
+<div class="attention">Le préparateur ne confirme jamais la réception à la place du chauffeur : chacun engage sa propre identité. Une tournée partie ne se modifie plus (seul l'ordre des arrêts restants).</div>
+<p>Chaque étape reste dans l'historique de la commande : affectation, écart constaté, exception acceptée, réception par le livreur, départ, avec les noms de la préparatrice et du chauffeur.</p>
+<figure class="bureau"><img src="captures/commande-historique-chargement.png"><figcaption>Historique d'une commande après le chargement</figcaption></figure>
+
+<!-- ======================================================================== -->
+<h1 id="chauffeur">8. Le chauffeur sur son téléphone</h1>
+<h2 id="reception">Recevoir le chargement et partir</h2>
+<p>En se connectant, le chauffeur arrive sur <strong>Ma tournée</strong>. Avant de partir, il vérifie chaque commande chargée et appuie sur <strong>Je confirme avoir reçu cette commande</strong>. Un écart encore en attente bloque le départ : le bouton indique le nombre de commandes restantes. Quand tout est reçu, <strong>Démarrer la tournée</strong> : les commandes passent « En livraison ».</p>
+<div class="telephones">
+  <figure><img src="captures/reception-depart-bloque.png"><figcaption>Départ bloqué : écart en attente</figcaption></figure>
+  <figure><img src="captures/reception-prete.png"><figcaption>Tout est reçu : départ possible</figcaption></figure>
+</div>
+
+<h2 id="livrer">Livrer un client</h2>
+<p>L'écran de tournée affiche la progression, le <strong>prochain arrêt</strong> (client, adresse, consignes, contact, produits) et les arrêts déjà traités. Sur place :</p>
+<ol class="etapes">
+  <li><strong>Je suis arrivé</strong> : l'heure et la position du téléphone sont enregistrées.</li>
+  <li>Choisissez le résultat : <strong>Livrée</strong>, <strong>Partielle</strong> ou un échec.</li>
+  <li>Ajoutez les preuves exigées pour ce client : photo du bordereau, nom du réceptionnaire, signature tracée à l'écran. La photo est réduite sur le téléphone avant l'envoi.</li>
+  <li><strong>Valider la livraison</strong> : l'arrêt passe dans « Déjà traités », l'écran montre le suivant.</li>
+</ol>
+<div class="telephones">
+  <figure><img src="captures/tournee-en-cours.png"><figcaption>Tournée en cours, prochain arrêt</figcaption></figure>
+  <figure><img src="captures/tournee-arret-traite.png"><figcaption>Arrêt traité, arrêt suivant</figcaption></figure>
+</div>
+
+<h2 id="partielle-echec">Livraison partielle, retour, échec</h2>
+<ul>
+  <li><strong>Partielle</strong> : saisissez les quantités refusées, le motif et l'<strong>accord du client</strong> (nom, oral ou écrit). Le reste devient un <strong>reliquat</strong>, que le Gestionnaire replanifie ou solde.</li>
+  <li><strong>Retour de marchandise</strong> : depuis un arrêt traité, <strong>Déclarer un retour</strong> (produit, quantité, état, motif). Un responsable (Direction ou Gestionnaire) le décide ensuite.</li>
+  <li><strong>Arrêt non effectué</strong> : choisissez le motif (client absent, fermé, refus…) et un commentaire, puis <strong>Enregistrer l'échec</strong>. La commande passe « En anomalie » ; le Gestionnaire la reporte ou demande son abandon.</li>
+</ul>
+<div class="telephones">
+  <figure><img src="captures/livraison-partielle.png"><figcaption>Partielle : accord du client et preuves</figcaption></figure>
+  <figure><img src="captures/livraison-retour.png"><figcaption>Déclarer un retour</figcaption></figure>
+  <figure><img src="captures/livraison-echec.png"><figcaption>Arrêt non effectué</figcaption></figure>
+</div>
+<p>Au dernier arrêt, la tournée se termine toute seule : « Tous les arrêts sont traités : tournée terminée ». En cas de problème sur la route (panne, accident, retard), le bouton d'incident prévient le gestionnaire.</p>
+
+<h2 id="urgence">Une urgence pendant la tournée</h2>
+<p>Une tournée partie n'est pas modifiée : une commande urgente part dans une <strong>nouvelle tournée</strong>, confiée à un autre livreur ou au même chauffeur. Celui-ci est prévenu par une notification (« Nouvelle tournée … aujourd'hui : chargement à recevoir au dépôt »). Le bandeau <strong>Autres tournées aujourd'hui</strong> lui permet de passer d'une tournée à l'autre : il reçoit l'urgence au dépôt, la démarre et la livre, puis reprend sa première tournée.</p>
+<div class="telephones">
+  <figure><img src="captures/tournee-autres-tournees.png"><figcaption>Le bandeau « Autres tournées aujourd'hui »</figcaption></figure>
+  <figure><img src="captures/tournee-terminee.png"><figcaption>Tournée terminée</figcaption></figure>
+</div>
+
+<h2 id="suivi">Le suivi au bureau</h2>
+<p>Dans <strong>Tournées</strong>, le Gestionnaire suit chaque tournée en direct : arrêts livrés, partiels, en échec et leur motif, retours déclarés, <strong>reliquats à planifier</strong>. Une alerte signale une tournée non partie au début de son créneau et une livraison non traitée à la fin du sien. La fiche de chaque commande garde le bloc Livraison avec les preuves (photo ouverte par un lien personnel et temporaire).</p>
+<figure class="bureau"><img src="captures/tournees-suivi-reliquats.png"><figcaption>Suivi des livraisons et reliquats à planifier</figcaption></figure>
+<figure class="bureau"><img src="captures/commande-fiche-livraison.png"><figcaption>Fiche d'une commande livrée partiellement : accord du client, reliquat, preuves</figcaption></figure>
+
+<!-- ======================================================================== -->
+<h1 id="facturation">9. Facturation</h1>
+<p>Le menu <strong>Facturation</strong> liste les livraisons <strong>À facturer</strong> (livrées ou partielles). ComandFlow ne fabrique pas la facture normalisée : elle est émise sur la plateforme de la DGI, et ComandFlow en garde le numéro et le PDF.</p>
+<ol class="etapes">
+  <li>Cochez une ou plusieurs livraisons d'un même client : le résumé affiche le montant et l'échéance.</li>
+  <li>Choisissez <strong>FNE</strong> et saisissez le <strong>N° FNE</strong> de la plateforme DGI, ou <strong>Autre document</strong> (reçu, bon) avec le motif du traitement sans FNE.</li>
+  <li>Joignez le PDF puis <strong>Enregistrer le document</strong> : il reçoit son numéro <span class="mono">FAC-…</span>, les montants sont figés.</li>
+</ol>
+<figure class="bureau"><img src="captures/facturation-selection.png"><figcaption>Deux livraisons d'un client, document FNE</figcaption></figure>
+<figure class="bureau"><img src="captures/facture-fiche.png"><figcaption>Fiche du document enregistré</figcaption></figure>
+<figure class="bureau"><img src="captures/facturation-autre-document.png"><figcaption>Autre document : un reçu, avec son motif</figcaption></figure>
+<p>L'onglet des documents émis se recherche par client, n° FNE, numéro, montant et période. La Comptabilité peut marquer un document « à vérifier » ; la Comptabilité ou la Direction peut l'annuler : ses livraisons redeviennent alors à facturer.</p>
+<figure class="bureau"><img src="captures/facturation-documents-emis.png"><figcaption>Recherche dans les documents émis</figcaption></figure>
+
+<!-- ======================================================================== -->
+<h1 id="paiements">10. Paiements et créances</h1>
+<p>Le menu <strong>Paiements</strong> (Comptabilité) enregistre les encaissements et suit les créances. Le solde et le statut de chaque document (non payé, partiellement payé, payé, en retard) se calculent tout seuls à partir des paiements.</p>
+<figure class="bureau"><img src="captures/paiements.png"><figcaption>Paiements et créances</figcaption></figure>
+<h2>Enregistrer un paiement</h2>
+<ol class="etapes">
+  <li>Choisissez le <strong>client</strong> : ses documents ouverts s'affichent.</li>
+  <li>Saisissez le <strong>montant</strong> : il est réparti automatiquement sur les documents, en commençant par l'échéance la plus ancienne ; vous pouvez ajuster chaque part.</li>
+  <li>Indiquez le <strong>mode</strong> (espèces, Mobile Money, virement, chèque…) et la référence de transaction, puis <strong>Enregistrer le paiement</strong>.</li>
+</ol>
+<figure class="bureau"><img src="captures/paiement-saisie.png"><figcaption>Un paiement réparti sur une facture</figcaption></figure>
+<p>Un montant supérieur aux documents ouverts reste en <strong>avance</strong> du client, à affecter plus tard. Un paiement erroné s'annule avec un motif ; il n'est jamais supprimé.</p>
+<figure class="bureau"><img src="captures/paiement-avance.png"><figcaption>Le surplus reste en avance du client</figcaption></figure>
+<h2>Relevé de compte</h2>
+<p>Après chaque paiement, le <strong>relevé de compte</strong> du client s'ouvre : documents, paiements, reste dû. Il s'exporte en PDF pour être envoyé au client. La balance âgée classe les créances par ancienneté ; les retards de paiement sont notifiés à la Comptabilité.</p>
+<figure class="bureau"><img src="captures/releve-client.png"><figcaption>Relevé de compte d'un client</figcaption></figure>
+
+<!-- ======================================================================== -->
+<h1 id="tableau">11. Tableau de bord</h1>
+<p>Le <strong>Tableau de bord</strong> (Direction, Gestionnaire, Commercial) résume une journée : commandes du jour et récurrentes, livrées et partielles, anomalies, créances échues, avancement des commandes, tournées en cours, alertes à traiter et plus fortes créances. Changez la date pour voir un autre jour ; <strong>Exporter</strong> produit le fichier Excel. Le Commercial n'y voit que ses commandes.</p>
+<figure class="bureau"><img src="captures/tableau-de-bord.png"><figcaption>Tableau de bord d'une journée</figcaption></figure>
+
+<!-- ======================================================================== -->
+<h1 id="parametres">12. Paramètres</h1>
+<p>L'écran <strong>Paramètres</strong> (Direction, Gestionnaire) règle l'entreprise.</p>
+<h2>Utilisateurs et rôles</h2>
+<p><strong>+ Ajouter un utilisateur</strong> : prénom, nom, téléphone, e-mail facultatif et rôle. Le <strong>mot de passe provisoire</strong> s'affiche une seule fois : transmettez-le à la personne, qui le remplacera à sa première connexion. Pour un mot de passe oublié : <strong>Réinitialiser</strong> donne un nouveau mot de passe provisoire. Un compte n'est jamais supprimé : il est désactivé. Seule la Direction crée ou réinitialise un compte Direction ou Comptabilité ; personne n'agit sur son propre compte.</p>
+<figure class="bureau"><img src="captures/parametres-compte-cree.png"><figcaption>Compte créé : le mot de passe provisoire s'affiche une seule fois</figcaption></figure>
+<h2>Preuves de livraison, heures et créneaux</h2>
+<p>Pour chaque catégorie de client, cochez les preuves exigées (photo du bordereau, réceptionnaire, signature) et la règle : <strong>au moins une</strong> ou <strong>toutes</strong>. Les heures règlent la génération des récurrentes, l'heure limite de confirmation et le résumé quotidien ; les créneaux de livraison s'écrivent un par ligne, au format « 06h–08h ».</p>
+<figure class="bureau"><img src="captures/parametres.png"><figcaption>Paramètres : utilisateurs, preuves, heures et créneaux</figcaption></figure>
+<h2>Produits</h2>
+<p><strong>+ Ajouter un produit</strong> : code, nom, unité, prix TTC, TVA et notes de préparation. <strong>Modifier</strong> change le prix pour les nouvelles commandes seulement ; les commandes déjà saisies gardent le leur. <strong>Historique des prix</strong> montre les prix successifs, leur date et leur auteur. Un produit désactivé n'est plus proposé dans les commandes.</p>
+<figure class="bureau"><img src="captures/parametres-produit-nouveau.png"><figcaption>Création d'un produit</figcaption></figure>
+<figure class="bureau"><img src="captures/parametres-produits-historique.png"><figcaption>Historique des prix d'un produit</figcaption></figure>
+
+<!-- ======================================================================== -->
+<h1 id="roles">13. Qui fait quoi, questions fréquentes</h1>
+<table>
+  <tr><th>Rôle</th><th>Écrans</th><th>Principales actions</th></tr>
+  <tr><td>Direction</td><td>Tous</td><td>Décide les demandes (modifications, annulations, urgences, écarts) ; comptes sensibles ; code de vérification obligatoire</td></tr>
+  <tr><td>Gestionnaire</td><td>Tous</td><td>Commandes, récurrentes, clients, tournées, reliquats et échecs, paramètres, décisions</td></tr>
+  <tr><td>Commercial</td><td>Tableau de bord, Commandes, Récurrentes, Clients</td><td>Saisit et confirme les commandes ; voit ses commandes au tableau de bord</td></tr>
+  <tr><td>Production</td><td>Production</td><td>Plan, fournées, commandes prêtes</td></tr>
+  <tr><td>Préparation</td><td>Contrôle du chargement (téléphone)</td><td>Compte le chargement, signale les écarts</td></tr>
+  <tr><td>Chauffeur, prestataire</td><td>Ma tournée (téléphone)</td><td>Reçoit le chargement, part, livre avec preuves, déclare retours et incidents</td></tr>
+  <tr><td>Facturation</td><td>Facturation</td><td>Choix FNE ou autre document, archivage</td></tr>
+  <tr><td>Comptabilité</td><td>Facturation, Paiements</td><td>Paiements, créances, relevés ; code de vérification obligatoire</td></tr>
+</table>
+
+<h2>Questions fréquentes</h2>
+<h3>J'ai oublié mon mot de passe.</h3>
+<p>Demandez au Gestionnaire (ou à la Direction pour un compte Direction ou Comptabilité) de le réinitialiser dans Paramètres. Vous recevrez un mot de passe provisoire à remplacer.</p>
+<h3>Mon compte est bloqué.</h3>
+<p>Après 5 essais erronés, attendez 15 minutes, ou faites réinitialiser le mot de passe : la réinitialisation lève le blocage.</p>
+<h3>Je ne peux pas modifier une commande.</h3>
+<p>Après la confirmation, une modification passe par une demande validée par un responsable. Une fois la commande dans une tournée, elle ne se modifie plus : voir « Une urgence pendant la tournée ».</p>
+<h3>Le bouton « Démarrer la tournée » est grisé.</h3>
+<p>Une commande n'est pas encore reçue, ou un écart de chargement attend la décision d'un responsable. Le bouton indique le nombre de commandes restantes.</p>
+<h3>La livraison refuse de se valider.</h3>
+<p>Une preuve exigée pour ce client manque (photo, réceptionnaire ou signature) : complétez-la. Les preuves exigées se règlent dans Paramètres.</p>
+<h3>Le réseau est coupé sur la route.</h3>
+<p>L'écran l'indique (« Hors connexion »). Attendez le retour du réseau pour valider l'arrêt : la saisie n'est enregistrée qu'une fois envoyée.</p>
+<h3>Où retrouver ce qui s'est passé sur une commande ?</h3>
+<p>Dans l'Historique de sa fiche : chaque étape, chaque décision et chaque livraison, avec l'auteur et l'heure.</p>
+
+</body>
+</html>

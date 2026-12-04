@@ -36,7 +36,7 @@ def case(page, livraison):
     return page.get_by_label(f"Sélectionner {livraison.commande.numero}")
 
 
-def test_22_22_23_24_de_la_livraison_au_paiement(ouvrir, personne, livraisons):
+def test_22_22_23_24_de_la_livraison_au_paiement(ouvrir, personne, livraisons, capture):
     premiere, seconde = livraisons["baobab"]
     recu = livraisons["plateau"]
 
@@ -55,12 +55,14 @@ def test_22_22_23_24_de_la_livraison_au_paiement(ouvrir, personne, livraisons):
     mariam.get_by_label("N° FNE (plateforme DGI)").fill("FNE-2026-000417")
     mariam.locator("input[name=fichier]").set_input_files(PDF_FNE)
     expect(resume).to_contain_text("fne-0417.pdf")
+    capture(mariam, "facturation-selection", pleine_page=True)
     mariam.get_by_role("button", name="Enregistrer le document").click()
     # La fiche du document s'ouvre, avec un seul message de confirmation.
     expect(mariam.get_by_role("status")).to_have_text(
         re.compile(r"^Document FAC-\d{4}-\d{6} enregistré pour Restaurant Le Baobab\.$")
     )
     expect(mariam.get_by_text("fne-0417.pdf")).to_be_visible()
+    capture(mariam, "facture-fiche", pleine_page=True)
     mariam.goto(reverse("ecran_facturation"))
     expect(mariam.get_by_role("link", name="À facturer · 1")).to_be_visible()
 
@@ -75,6 +77,7 @@ def test_22_22_23_24_de_la_livraison_au_paiement(ouvrir, personne, livraisons):
     mariam.get_by_label("Autre document (reçu, bon)").check()
     mariam.get_by_label("Document", exact=True).select_option(label="Reçu")
     mariam.get_by_label("Motif du traitement sans FNE").fill("Réglé comptant à la livraison")
+    capture(mariam, "facturation-autre-document", pleine_page=True)
     mariam.get_by_role("button", name="Enregistrer le document").click()
     expect(mariam.get_by_role("status")).to_contain_text("enregistré pour Café Le Plateau")
     mariam.goto(reverse("ecran_facturation"))
@@ -107,6 +110,7 @@ def test_22_22_23_24_de_la_livraison_au_paiement(ouvrir, personne, livraisons):
     serge.get_by_label("Au").press("Tab")
     expect(liste).to_contain_text(fne.numero_interne)
     expect(liste).to_contain_text(document_recu.numero_interne)
+    capture(serge, "facturation-documents-emis", pleine_page=True)
 
     # 3. §22-24 : 2 000 FCFA reçus du Baobab, répartis automatiquement sur la FNE ; la
     # facture reste partiellement payée.
@@ -121,6 +125,7 @@ def test_22_22_23_24_de_la_livraison_au_paiement(ouvrir, personne, livraisons):
     )
     serge.get_by_label("Mode").select_option(label="Mobile Money")
     serge.get_by_label("Référence de transaction").fill("MM-1")
+    capture(serge, "paiement-saisie", pleine_page=True)
     serge.get_by_role("button", name="Enregistrer le paiement").click()
     expect(serge.get_by_text("Paiement de Restaurant Le Baobab enregistré.")).to_be_visible()
 
@@ -130,6 +135,7 @@ def test_22_22_23_24_de_la_livraison_au_paiement(ouvrir, personne, livraisons):
     )
     expect(serge.get_by_text("Reste dû").locator("..")).to_contain_text(re.compile(r"2\s500"))
     expect(serge.get_by_text("Partiellement payé", exact=True)).to_be_visible()
+    capture(serge, "releve-client", pleine_page=True)
     expect(serge.get_by_text("Payé", exact=True)).to_have_count(0)
 
     # Le solde, 3 000 FCFA en espèces : 2 500 soldent la facture, 500 restent en avance.
@@ -142,6 +148,7 @@ def test_22_22_23_24_de_la_livraison_au_paiement(ouvrir, personne, livraisons):
         re.compile(r"^500 FCFA")
     )
     serge.get_by_label("Mode").select_option(label="Espèces")
+    capture(serge, "paiement-avance", pleine_page=True)
     serge.get_by_role("button", name="Enregistrer le paiement").click()
     expect(serge.get_by_text("Paiement de Restaurant Le Baobab enregistré.")).to_be_visible()
     expect(serge.get_by_text("Reste dû").locator("..")).to_contain_text("0")

@@ -5,7 +5,9 @@ Chaque module de test porte `pytestmark = pytest.mark.recette` : la recette est 
 `pytest` et se lance par `pytest -m recette`.
 """
 
+import os
 import time
+from pathlib import Path
 
 import pytest
 from allauth.mfa import app_settings as reglages_mfa
@@ -52,7 +54,13 @@ def groupes_des_roles(transactional_db):
 @pytest.fixture(scope="session")
 def browser_type_launch_args(browser_type_launch_args):
     # /dev/shm est petit dans un conteneur Docker : Chromium utilise /tmp à la place.
-    return {**browser_type_launch_args, "args": ["--disable-dev-shm-usage"]}
+    # Langue de Chromium : champs de date au format français (jj/mm/aaaa) ; --lang seul ne
+    # suffit pas pour le navigateur sans interface, qui suit LANG.
+    return {
+        **browser_type_launch_args,
+        "args": ["--disable-dev-shm-usage", "--lang=fr-FR"],
+        "env": {**os.environ, "LANG": "fr_FR.UTF-8", "LANGUAGE": "fr"},
+    }
 
 
 @pytest.fixture
@@ -125,3 +133,37 @@ def ouvrir(browser, playwright, live_server):
     yield ouvrir_session
     for contexte in contextes:
         contexte.close()
+
+
+# Captures du guide d'utilisation (python manage.py generer_guide) : dossier de sortie.
+# Sans cette variable, `capture` ne fait rien et la recette est inchangée.
+DOSSIER_CAPTURES = os.environ.get("GUIDE_CAPTURES", "")
+
+
+@pytest.fixture
+def capture():
+    """`capture(page, "nom")` : image de l'écran pour le guide, après le chargement des
+    requêtes en cours. `zone` : un élément seul ; `pleine_page` : toute la hauteur."""
+
+    def prendre(page, nom, *, zone=None, pleine_page=False):
+        if not DOSSIER_CAPTURES:
+            return
+        page.wait_for_load_state("networkidle")
+        page.evaluate("document.fonts.ready")
+        chemin = Path(DOSSIER_CAPTURES) / f"{nom}.png"
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        if zone is not None:
+            zone.screenshot(path=chemin, animations="disabled")
+        else:
+            page.screenshot(path=chemin, full_page=pleine_page, animations="disabled")
+
+    return prendre
+
+
+@pytest.fixture(autouse=True)
+def entreprise_du_guide(request):
+    """Pour le guide, l'entreprise du test porte le nom du client pilote."""
+    if DOSSIER_CAPTURES and "entreprise" in request.fixturenames:
+        entreprise = request.getfixturevalue("entreprise")
+        entreprise.nom = "Mie Doré"
+        entreprise.save(update_fields=["nom"])

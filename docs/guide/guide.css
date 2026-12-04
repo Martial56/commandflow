@@ -1,0 +1,75 @@
+/* Mise en page du guide d'utilisation (WeasyPrint). Couleurs et polices de l'application. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400 600;
+  src: url("../../static/vendor/fonts/ibm-plex-sans-latin.woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  src: url("../../static/vendor/fonts/ibm-plex-mono-500-latin.woff2");
+}
+
+@page {
+  size: A4;
+  margin: 2cm 1.8cm 2cm;
+  @top-left { content: "ComandFlow · Guide d'utilisation"; font: 8.5pt "IBM Plex Sans"; color: #5e5a52; }
+  @top-right { content: string(chapitre); font: 8.5pt "IBM Plex Sans"; color: #5e5a52; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8.5pt "IBM Plex Sans"; color: #5e5a52; }
+}
+@page couverture { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-right { content: none } }
+
+html { font-family: "IBM Plex Sans", "Helvetica Neue", sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1c1b19; }
+h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+h1 { font-size: 22pt; margin: 0 0 0.4cm; string-set: chapitre content(); break-before: page; padding-bottom: 0.2cm; border-bottom: 3px solid #1e3a8a; }
+h2 { font-size: 14pt; margin: 0.7cm 0 0.2cm; break-after: avoid; color: #1e3a8a; }
+h3 { font-size: 11.5pt; margin: 0.45cm 0 0.15cm; break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+ul, ol { padding-left: 0.6cm; margin: 0.15cm 0 0.3cm; }
+li { margin: 0.06cm 0; }
+code, .mono { font-family: "IBM Plex Mono", monospace; font-size: 9.5pt; }
+strong { font-weight: 600; }
+a { color: #1e3a8a; text-decoration: none; }
+
+/* Couverture */
+.couverture { page: couverture; height: 297mm; background: #1c1b19; color: #f6f4ef; padding: 6cm 2.2cm 0; box-sizing: border-box; }
+.couverture .marque { font-size: 14pt; color: #c9c5bc; }
+.couverture .titre { font-size: 34pt; font-weight: 600; margin: 0.3cm 0 0.4cm; line-height: 1.1; }
+.couverture .sous-titre { font-size: 13pt; color: #ddd9d0; max-width: 13cm; }
+.couverture .bas { position: absolute; bottom: 2.2cm; left: 2.2cm; font-size: 10pt; color: #c9c5bc; }
+
+/* Sommaire */
+.sommaire { break-before: page; }
+.sommaire h2 { color: #1c1b19; font-size: 18pt; margin-top: 0; }
+.sommaire ol { list-style: none; padding: 0; }
+.sommaire li { margin: 0.12cm 0; }
+.sommaire li a::after { content: leader(".") target-counter(attr(href), page); color: #5e5a52; }
+.sommaire li.chapitre { font-weight: 600; margin-top: 0.3cm; }
+.sommaire li.section { padding-left: 0.6cm; font-size: 10pt; }
+
+/* Captures */
+figure { margin: 0.3cm 0 0.45cm; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 20cm; border: 1px solid #e2ded5; border-radius: 4px; }
+figure.bureau img { width: 100%; height: auto; }
+figcaption { font-size: 8.5pt; color: #5e5a52; margin-top: 0.12cm; }
+.telephones { display: flex; gap: 0.5cm; justify-content: center; align-items: flex-start; margin: 0.3cm 0 0.45cm; break-inside: avoid; }
+.telephones figure { flex: 0 0 5.2cm; margin: 0; }
+.telephones figure img { width: 5.2cm; height: auto; max-height: 17cm; object-fit: contain; object-position: top; }
+
+/* Encadrés et tableaux */
+.astuce, .attention { padding: 0.25cm 0.35cm; border-radius: 4px; margin: 0.3cm 0; break-inside: avoid; font-size: 10pt; }
+.astuce { background: #eef2ff; border-left: 3px solid #1e3a8a; }
+.attention { background: #fff7ed; border-left: 3px solid #9a3412; }
+.astuce::before { content: "Bon à savoir · "; font-weight: 600; color: #1e3a8a; }
+.attention::before { content: "Attention · "; font-weight: 600; color: #9a3412; }
+table { width: 100%; border-collapse: collapse; margin: 0.25cm 0 0.4cm; font-size: 9.5pt; break-inside: auto; }
+th, td { border-bottom: 1px solid #e2ded5; padding: 0.12cm 0.15cm; text-align: left; vertical-align: top; }
+th { background: #f6f4ef; font-weight: 600; }
+tr { break-inside: avoid; }
+.etapes { counter-reset: etape; list-style: none; padding-left: 0; }
+.etapes > li { counter-increment: etape; padding-left: 0.75cm; position: relative; }
+.etapes > li::before { content: counter(etape); position: absolute; left: 0; top: 0.02cm; width: 0.48cm; height: 0.48cm; border-radius: 50%; background: #1e3a8a; color: #fff; font-size: 8pt; font-weight: 600; text-align: center; line-height: 0.48cm; }
+.circuit { display: flex; flex-wrap: wrap; gap: 0.15cm; align-items: center; margin: 0.3cm 0; font-size: 9pt; }
+.circuit span { background: #fff; border: 1px solid #b8b3a8; border-radius: 3px; padding: 0.06cm 0.18cm; }
+.circuit b { color: #5e5a52; font-weight: 400; }
+.role { display: inline-block; font-size: 8.5pt; background: #e7e3da; border-radius: 3px; padding: 0 0.15cm; margin-right: 0.08cm; }

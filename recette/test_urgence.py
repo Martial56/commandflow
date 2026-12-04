@@ -57,7 +57,7 @@ def urgence_apres_le_depart(entreprise, acteurs):
 
 
 def test_urgence_dans_une_seconde_tournee_du_meme_chauffeur(
-    ouvrir, entreprise, acteurs, urgence_apres_le_depart
+    ouvrir, entreprise, acteurs, urgence_apres_le_depart, capture
 ):
     premiere, seconde = urgence_apres_le_depart
     konan = ouvrir(acteurs["konan"], telephone=True)
@@ -68,11 +68,13 @@ def test_urgence_dans_une_seconde_tournee_du_meme_chauffeur(
     expect(konan.locator("[data-non-lues]")).to_be_visible()
     konan.get_by_role("link", name="Notifications").click()
     expect(konan.get_by_text(f"Nouvelle tournée {seconde.numero} aujourd'hui")).to_be_visible()
+    capture(konan, "notifications-telephone")
     konan.get_by_role("link", name="Retour à mon écran").click()
 
     # 2. Bandeau : la tournée de l'urgence, à recevoir au dépôt.
     bandeau = konan.get_by_role("navigation", name="Autres tournées aujourd'hui")
     expect(bandeau).to_contain_text(f"{seconde.numero} Chargement à recevoir")
+    capture(konan, "tournee-autres-tournees", pleine_page=True)
     bandeau.get_by_role("link").click()
     expect(konan.get_by_role("heading", name="Contrôle du chargement", level=1)).to_be_visible()
     expect(konan.get_by_role("navigation", name="Autres tournées aujourd'hui")).to_contain_text(

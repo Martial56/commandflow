@@ -16,7 +16,7 @@ pytestmark = pytest.mark.recette
 
 
 def test_compte_cree_puis_mot_de_passe_remplace(
-    ouvrir, personne, entreprise, browser, playwright, live_server
+    ouvrir, personne, entreprise, browser, playwright, live_server, capture
 ):
     bureau = ouvrir(personne(Role.GESTIONNAIRE, first_name="Aminata", last_name="K."))
     bureau.goto(reverse("ecran_parametres"))
@@ -34,6 +34,7 @@ def test_compte_cree_puis_mot_de_passe_remplace(
     assert re.fullmatch(r"\w{4}-\w{4}-\w{4}", provisoire)
     ligne = bureau.locator("tr", has_text="Yao S.")
     expect(ligne).to_contain_text("mot de passe provisoire")
+    capture(bureau, "parametres-compte-cree", pleine_page=True)
 
     # 2. Le chauffeur se connecte sur son téléphone et doit d'abord changer son mot de passe.
     contexte = browser.new_context(**playwright.devices["Pixel 7"], base_url=live_server.url)
@@ -46,6 +47,7 @@ def test_compte_cree_puis_mot_de_passe_remplace(
     telephone.goto(reverse("ecran_ma_tournee"))  # toute autre page ramène au changement
     expect(telephone).to_have_url(re.compile(re.escape(reverse("account_change_password")) + "$"))
     champs = telephone.locator("input[type=password]")
+    capture(telephone, "mot-de-passe-a-changer")
     champs.nth(0).fill(provisoire)
     champs.nth(1).fill("Baguette-2026!")
     champs.nth(2).fill("Baguette-2026!")
@@ -60,22 +62,24 @@ def test_compte_cree_puis_mot_de_passe_remplace(
     bureau.get_by_label("Restaurant : réceptionnaire").uncheck()
     bureau.get_by_label("Restaurant : signature").check()
     bureau.get_by_label("Règle pour restaurant").select_option(label="Tous")
+    capture(bureau, "parametres", pleine_page=True)
     bureau.get_by_role("button", name="Enregistrer les preuves").click()
     expect(bureau.get_by_text("Preuves de livraison enregistrées.")).to_be_visible()
     reglees = Entreprise.objects.get(pk=entreprise.pk)
     assert preuves_obligatoires(reglees, "restaurant") == [["photo_bordereau"], ["signature"]]
 
 
-def test_produit_cree_puis_propose_dans_une_commande(ouvrir, personne, entreprise):
+def test_produit_cree_puis_propose_dans_une_commande(ouvrir, personne, entreprise, capture):
     """Décision 8.6 : le gestionnaire crée un produit dans Paramètres ; il est aussitôt
     proposé dans une nouvelle commande, à son prix ; désactivé, il ne l'est plus."""
-    bureau = ouvrir(personne(Role.GESTIONNAIRE))
+    bureau = ouvrir(personne(Role.GESTIONNAIRE, first_name="Aminata", last_name="K."))
     bureau.goto(reverse("ecran_parametres"))
     bureau.get_by_text("+ Ajouter un produit").click()
     bureau.locator("#id_nouveau-produit-code").fill("PCHOC")
     bureau.locator("#id_nouveau-produit-nom").fill("Pain au chocolat")
     bureau.locator("#id_nouveau-produit-unite").select_option(label="pièce")
     bureau.locator("#id_nouveau-produit-prix_reference").fill("350")
+    capture(bureau, "parametres-produit-nouveau")
     bureau.get_by_role("button", name="Créer le produit").click()
     expect(bureau.get_by_text("Produit Pain au chocolat (PCHOC) créé.")).to_be_visible()
     ligne = bureau.locator("#s-produits tr", has_text="PCHOC")
@@ -104,6 +108,7 @@ def test_produit_cree_puis_propose_dans_une_commande(ouvrir, personne, entrepris
     expect(prix.nth(0)).to_contain_text("375")
     expect(prix.nth(1)).to_contain_text("350")
     expect(prix.nth(1)).to_contain_text("création")
+    capture(bureau, "parametres-produits-historique")
     bureau.once("dialog", lambda dialogue: dialogue.accept())
     bureau.locator("#s-produits tr", has_text="PCHOC").get_by_role(
         "button", name="Désactiver"

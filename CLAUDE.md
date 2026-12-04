@@ -133,4 +133,5 @@ docker compose restart worker beat                        # après modification 
 docker compose exec web python manage.py importer_clients clients.xlsx --entreprise mie-dore --simulation
 docker compose exec web python manage.py integrer_commandes_confirmees      # rattrapage : commandes confirmées hors plan
 docker compose exec web pre-commit run --all-files   # hooks pre-commit (dans le conteneur)
+docker compose exec web python manage.py generer_guide   # guide PDF (docs/guide-utilisation.pdf) : captures par la recette, puis PDF
 ```

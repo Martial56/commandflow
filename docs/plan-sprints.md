@@ -67,6 +67,7 @@ Sujets validés le 23 novembre 2026, dans cet ordre : B9, B3, B10.
 - [x] B9 : historique des prix de chaque produit dans Paramètres
 - [x] B3 : urgence après le départ, dans une nouvelle tournée (« Ma tournée » enchaîne les tournées du jour) ; livreur notifié, cloche sur les écrans terrain
 - [x] B10 : modèles récurrents gérés depuis la fiche client (maquette 18)
+- [x] Guide d'utilisation en PDF avec captures (`docs/guide-utilisation.pdf`, `generer_guide`)
 
 ---
 

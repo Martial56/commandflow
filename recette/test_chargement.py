@@ -82,7 +82,7 @@ def pretes(entreprise, acteurs):
     return resultat
 
 
-def test_22_17_18_25_du_chargement_au_depart(ouvrir, entreprise, acteurs, pretes):
+def test_22_17_18_25_du_chargement_au_depart(ouvrir, entreprise, acteurs, pretes, capture):
     baobab, palmiers = pretes
     tournees = f"{reverse('ecran_tournees')}?date={demain().isoformat()}"
 
@@ -101,15 +101,18 @@ def test_22_17_18_25_du_chargement_au_depart(ouvrir, entreprise, acteurs, pretes
     carte = bureau.get_by_role("region", name=tournee.numero)
     expect(carte).to_contain_text("Konan K.")
     expect(carte.get_by_text("vérifiées")).to_contain_text("0/2")
+    capture(bureau, "tournees-affectation", pleine_page=True)
 
     # 2. §22-17 : la préparatrice compte sur son téléphone. Le Baobab est conforme :
     # cocher une ligne reprend la quantité attendue.
     preparation = ouvrir(acteurs["awa"], telephone=True)
     preparation.goto(f"{reverse('ecran_chargement')}?date={demain().isoformat()}")
+    capture(preparation, "chargement-liste-telephone")
     preparation.get_by_role("link", name="1. Restaurant Le Baobab").click()
     for comptees, produit in enumerate(("Pain baguette", "Croissant"), start=1):
         preparation.get_by_label(produit).check()
         expect(preparation.get_by_text("Conforme")).to_have_count(comptees)
+        capture(preparation, "chargement-controle-telephone", pleine_page=True)
     preparation.get_by_role("button", name="Valider le chargement").click()
 
     # L'écran passe à l'arrêt suivant. Les Palmiers : 30 croissants au lieu de 60,
@@ -125,6 +128,7 @@ def test_22_17_18_25_du_chargement_au_depart(ouvrir, entreprise, acteurs, pretes
     expect(preparation.get_by_text("Écart -30")).to_be_visible()
     preparation.get_by_label("Motif de l'écart").select_option(value="production_insuffisante")
     preparation.get_by_label("Commentaire pour le gestionnaire").fill("30 croissants manquants")
+    capture(preparation, "chargement-ecart-telephone", pleine_page=True)
     preparation.get_by_role("button", name="Signaler l'écart au gestionnaire").click()
     expect(preparation.get_by_text("Écart constaté")).to_be_visible()
 
@@ -136,6 +140,7 @@ def test_22_17_18_25_du_chargement_au_depart(ouvrir, entreprise, acteurs, pretes
     depart = konan.get_by_role("button", name="Démarrer la tournée")
     expect(depart).to_be_disabled()
     expect(depart).to_contain_text("2 commandes restantes")
+    capture(konan, "reception-depart-bloque", pleine_page=True)
 
     # §22-25 : Yao ne voit pas la tournée de Konan, même par son adresse.
     yao = ouvrir(acteurs["yao"], telephone=True)
@@ -147,6 +152,7 @@ def test_22_17_18_25_du_chargement_au_depart(ouvrir, entreprise, acteurs, pretes
     # 3. La Direction (code de vérification) accepte l'écart depuis l'écran Tournées.
     direction = ouvrir(acteurs["ibrahim"])
     direction.goto(tournees)
+    capture(direction, "tournees-ecart-a-decider", pleine_page=True)
     direction.get_by_role("button", name="Accepter").click()
     expect(direction.get_by_role("button", name="Accepter")).to_have_count(0)
 
@@ -160,6 +166,7 @@ def test_22_17_18_25_du_chargement_au_depart(ouvrir, entreprise, acteurs, pretes
         expect(konan.get_by_text("Reçue par Konan K.").first).to_be_visible()
     depart = konan.get_by_role("button", name="Démarrer la tournée")
     expect(depart).to_be_enabled()
+    capture(konan, "reception-prete", pleine_page=True)
     depart.click()
 
     # 5. Cascade : tournée partie, commandes en livraison, une livraison par chargement.
@@ -187,6 +194,7 @@ def test_22_17_18_25_du_chargement_au_depart(ouvrir, entreprise, acteurs, pretes
         "Konan K.",
     ):
         expect(historique).to_contain_text(attendu)
+    capture(bureau, "commande-historique-chargement", zone=historique)
 
 
 def test_coches_rapides_l_ecran_reste_conforme_a_l_enregistrement(

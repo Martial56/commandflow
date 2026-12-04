@@ -13,6 +13,7 @@ Projet pilote : Mie Doré.
 | `docs/stack-technique.md` | Outils retenus et découpage en applications |
 | `docs/plan-sprints.md` | Plan du MVP, avancement et prompts Claude Code |
 | `docs/maquettes/` | Maquettes HTML des 17 écrans (ouvrir `index.html` dans un navigateur) |
+| `docs/guide-utilisation.pdf` | Guide d'utilisation par métier, avec captures ; hors de git, à produire par `generer_guide` (source : `docs/guide/`) |
 
 ## Commandes Claude Code du projet
 
@@ -51,6 +52,17 @@ Le CSS (Tailwind, sans Node) est compilé au démarrage du conteneur `web`, puis
 ```bash
 docker compose exec web python manage.py tailwind build
 ```
+
+## Guide d'utilisation (PDF)
+
+`docs/guide-utilisation.pdf` est produit à partir de `docs/guide/guide.html` (texte) et `guide.css` (mise en page). Les captures sont prises en jouant la recette dans Chromium, sur une base de test isolée (la base de développement n'est pas touchée) :
+
+```bash
+docker compose exec web python manage.py generer_guide                  # captures (une dizaine de minutes) puis PDF
+docker compose exec web python manage.py generer_guide --sans-captures  # PDF seul, après une retouche du texte
+```
+
+Une capture se place dans un scénario de `recette/` par `capture(page, "nom")` (fixture de `recette/conftest.py`, sans effet hors génération du guide), puis s'insère dans le texte par `<img src="captures/nom.png">`. La génération s'arrête si la recette échoue ou si une capture citée manque.
 
 ## Faire tester à distance (tunnel)
 

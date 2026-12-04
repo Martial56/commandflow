@@ -80,13 +80,14 @@ def signer(page):
 
 
 def test_22_19_20_21_livraisons_depuis_le_telephone(
-    ouvrir, personne, entreprise, acteurs, pretes, en_route
+    ouvrir, personne, entreprise, acteurs, pretes, en_route, capture
 ):
     baobab, palmiers = pretes
     konan = ouvrir(acteurs["konan"], telephone=True)
     konan.goto(reverse("ecran_ma_tournee"))
     expect(konan.get_by_text("Arrêt 1 · prochain")).to_be_visible()
     expect(konan.get_by_role("heading", name="Restaurant Le Baobab")).to_be_visible()
+    capture(konan, "tournee-en-cours", pleine_page=True)
 
     # 1. « Je suis arrivé » : la position du téléphone est jointe (GPS simulé à Abidjan).
     konan.get_by_role("button", name="Je suis arrivé").click()
@@ -110,8 +111,10 @@ def test_22_19_20_21_livraisons_depuis_le_telephone(
     expect(konan.get_by_text("Photo prise : bordereau.jpg")).to_be_visible()
     konan.get_by_label("Nom du réceptionnaire").fill("M. Coulibaly")
     signer(konan)
+    capture(konan, "livraison-partielle", pleine_page=True)
     konan.get_by_role("button", name="Valider la livraison").click()
     expect(konan.get_by_text("Déjà traités")).to_be_visible()
+    capture(konan, "tournee-arret-traite", pleine_page=True)
 
     livraison.refresh_from_db()
     assert livraison.statut == StatutLivraison.PARTIELLEMENT_LIVREE
@@ -135,6 +138,7 @@ def test_22_19_20_21_livraisons_depuis_le_telephone(
     traite.get_by_label("Quantité").fill("5")
     traite.get_by_label("État").select_option(label="Abîmé, à détruire")
     traite.get_by_label("Motif").fill("Écrasées")
+    capture(konan, "livraison-retour", pleine_page=True)
     traite.get_by_role("button", name="Déclarer le retour").click()
     expect(konan.get_by_text("1 retour déclaré")).to_be_visible()
     retour = Retour.toutes_entreprises.get()
@@ -145,8 +149,10 @@ def test_22_19_20_21_livraisons_depuis_le_telephone(
     konan.get_by_role("link", name="Arrêt non effectué").click()
     konan.get_by_label("Client absent").check()
     konan.get_by_label("Commentaire", exact=True).fill("Rideau baissé")
+    capture(konan, "livraison-echec", pleine_page=True)
     konan.get_by_role("button", name="Enregistrer l'échec").click()
     expect(konan.get_by_text("Tous les arrêts sont traités : tournée terminée.")).to_be_visible()
+    capture(konan, "tournee-terminee")
     echec = livraison_de(palmiers)
     assert (echec.statut, echec.motif_echec) == (StatutLivraison.ECHOUEE, MotifEchec.CLIENT_ABSENT)
     en_route.refresh_from_db()
@@ -161,6 +167,7 @@ def test_22_19_20_21_livraisons_depuis_le_telephone(
     bureau.goto(f"{reverse('ecran_tournees')}?date={demain().isoformat()}")
     expect(bureau.get_by_text("Échec : client absent · Rideau baissé")).to_be_visible()
     expect(bureau.get_by_role("heading", name="Reliquats à planifier")).to_be_visible()
+    capture(bureau, "tournees-suivi-reliquats", pleine_page=True)
     bureau.goto(reverse("commande_detail", args=[baobab.pk]))
     for attendu in (
         "Livraison partielle (refus), avec l'accord du client",
@@ -169,6 +176,7 @@ def test_22_19_20_21_livraisons_depuis_le_telephone(
         "Konan K.",
     ):
         expect(bureau.locator("main")).to_contain_text(attendu)
+    capture(bureau, "commande-fiche-livraison", pleine_page=True)
     # La photo s'ouvre par un lien signé, propre à l'utilisatrice connectée.
     lien = bureau.get_by_role("link", name="Photo du bordereau")
     assert bureau.request.get(lien.get_attribute("href")).status == 200

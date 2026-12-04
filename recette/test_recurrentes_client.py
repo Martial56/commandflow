@@ -25,7 +25,9 @@ from recette.test_commandes_production import client_avec_adresse, demain, produ
 pytestmark = pytest.mark.recette
 
 
-def test_commande_recurrente_geree_depuis_la_fiche_client(ouvrir, personne, entreprise, produits):
+def test_commande_recurrente_geree_depuis_la_fiche_client(
+    ouvrir, personne, entreprise, produits, capture
+):
     adresse = client_avec_adresse(entreprise, "Restaurant Le Baobab", "CLI-000042")
     bureau = ouvrir(personne(Role.GESTIONNAIRE, first_name="Aminata", last_name="K."))
     bureau.goto(reverse("client_detail", args=[adresse.client.pk]))
@@ -44,10 +46,12 @@ def test_commande_recurrente_geree_depuis_la_fiche_client(ouvrir, personne, entr
     formulaire.get_by_text("+ Une ligne de plus").click()
     formulaire.get_by_label("Produit", exact=True).last.select_option(label="Croissant")
     formulaire.get_by_label("Quantité", exact=True).last.fill("60")
+    capture(bureau, "client-recurrente-nouvelle", pleine_page=True)
     formulaire.get_by_role("button", name="Ajouter la commande récurrente").click()
     expect(bureau.get_by_text("Commande récurrente ajoutée.")).to_be_visible()
     expect(carte).to_contain_text("Lun → dim")
     expect(carte).to_contain_text("1 commande récurrente active")
+    capture(bureau, "client-fiche-recurrentes", pleine_page=True)
     modele = ModeleRecurrent.toutes_entreprises.get(client=adresse.client)
     assert modele.jours_semaine == list(range(7))
 
@@ -67,6 +71,7 @@ def test_commande_recurrente_geree_depuis_la_fiche_client(ouvrir, personne, entr
     formulaire.locator(
         "[data-ligne]", has=bureau.locator("option[selected]", has_text="Croissant")
     ).get_by_label("Retirer").check()
+    capture(bureau, "client-recurrente-modifier", pleine_page=True)
     formulaire.get_by_role("button", name="Enregistrer").click()
     expect(bureau.get_by_text("Commande récurrente enregistrée.")).to_be_visible()
     expect(bloc).to_contain_text("Croissant · retiré")

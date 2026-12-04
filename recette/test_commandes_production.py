@@ -54,7 +54,7 @@ def client_avec_adresse(entreprise, nom, code):
         )
 
 
-def test_22_13_commande_saisie_a_l_ecran(ouvrir, personne, entreprise, produits):
+def test_22_13_commande_saisie_a_l_ecran(ouvrir, personne, entreprise, produits, capture):
     """Numéro unique attribué à l'enregistrement ; l'identité du créateur est conservée."""
     commercial = personne(Role.COMMERCIAL, first_name="Koffi", last_name="B.")
     gestionnaire = personne(Role.GESTIONNAIRE, first_name="Aminata", last_name="K.")
@@ -80,11 +80,13 @@ def test_22_13_commande_saisie_a_l_ecran(ouvrir, personne, entreprise, produits)
     page.locator("input[name^=quantite_]").nth(1).fill("40")
     page.locator("input[name^=quantite_]").nth(1).press("Tab")
     expect(page.locator("#total")).to_have_text(re.compile(r"^30\D000$"))
+    capture(page, "commande-nouvelle", pleine_page=True)
 
     page.get_by_role("button", name="Soumettre pour confirmation").click()
     titre = page.get_by_role("heading", level=1)
     expect(titre).to_have_text(re.compile(rf"^CMD-{timezone.localdate().year}-\d{{6}}$"))
     numero = titre.inner_text()
+    capture(page, "commande-fiche-a-confirmer", pleine_page=True)
     commande = Commande.toutes_entreprises.get(numero=numero)
     assert (commande.statut, commande.cree_par) == (Statut.A_CONFIRMER, commercial)
     with activer_entreprise(entreprise):  # prix figés sur les lignes
@@ -99,12 +101,15 @@ def test_22_13_commande_saisie_a_l_ecran(ouvrir, personne, entreprise, produits)
     historique = bureau.locator("section", has=bureau.get_by_role("heading", name="Historique"))
     expect(historique).to_contain_text("Commande créée")
     expect(historique).to_contain_text("Koffi B.")
+    capture(bureau, "commande-fiche-confirmee", pleine_page=True)
     commande.refresh_from_db()
     assert (commande.statut, commande.cree_par) == (Statut.A_PLANIFIER, commercial)
     assert Commande.toutes_entreprises.filter(numero=numero).count() == 1
 
 
-def test_22_14_recurrentes_en_attente_jusqu_a_confirmation(ouvrir, personne, entreprise, produits):
+def test_22_14_recurrentes_en_attente_jusqu_a_confirmation(
+    ouvrir, personne, entreprise, produits, capture
+):
     """Les récurrentes générées attendent la confirmation quotidienne, faite à l'écran."""
     with activer_entreprise(entreprise):
         for nom, code, quantite in [
@@ -133,6 +138,7 @@ def test_22_14_recurrentes_en_attente_jusqu_a_confirmation(ouvrir, personne, ent
     page = ouvrir(personne(Role.COMMERCIAL))
     page.goto(f"{reverse('ecran_recurrentes')}?date={demain().isoformat()}")
     expect(page.get_by_text("0 / 2 confirmées")).to_be_visible()
+    capture(page, "recurrentes-a-confirmer")
     # Rien n'avance sans action : la page affichée ne confirme rien.
     assert set(generees.values_list("statut", flat=True)) == {Statut.A_CONFIRMER}
 
@@ -144,7 +150,9 @@ def test_22_14_recurrentes_en_attente_jusqu_a_confirmation(ouvrir, personne, ent
     assert set(generees.values_list("statut", flat=True)) == {Statut.A_PLANIFIER}
 
 
-def test_22_15_16_plan_regroupe_et_fournees_cumulees(ouvrir, personne, entreprise, produits):
+def test_22_15_16_plan_regroupe_et_fournees_cumulees(
+    ouvrir, personne, entreprise, produits, capture
+):
     """Regroupement par produit et date, fournées cumulées depuis deux téléphones, écarts
     entre nécessaire, produit et disponible visibles par le responsable."""
     commercial = personne(Role.COMMERCIAL)
@@ -173,6 +181,7 @@ def test_22_15_16_plan_regroupe_et_fournees_cumulees(ouvrir, personne, entrepris
     ligne_baguette = responsable.locator("tr", has_text="Pain baguette")
     expect(ligne_baguette).to_contain_text("380")
     expect(responsable.locator("tr", has_text="Croissant")).to_contain_text("70")
+    capture(responsable, "production-plan-a-valider", pleine_page=True)
 
     # Ajustement de « à produire » (htmx, ligne rechargée seule), puis validation.
     champ = responsable.get_by_label("À produire pain baguette")
@@ -197,6 +206,7 @@ def test_22_15_16_plan_regroupe_et_fournees_cumulees(ouvrir, personne, entrepris
             telephone.get_by_role("button", name="Ajouter 10").click()
             expect(telephone.get_by_label("Nouvelle fournée")).to_have_value("130")
         telephone.get_by_label("Lot").fill(f"Lot {prenom}")
+        capture(telephone, "production-saisie-telephone")
         telephone.get_by_role("button", name=re.compile(r"^Enregistrer")).click()
         expect(
             telephone.get_by_role("heading", name="Dernières saisies · Pain baguette")
@@ -204,6 +214,7 @@ def test_22_15_16_plan_regroupe_et_fournees_cumulees(ouvrir, personne, entrepris
     saisies = telephone.locator("section", has_text="Dernières saisies")
     expect(saisies).to_contain_text("Awa T.")
     expect(saisies).to_contain_text("Moussa T.")
+    capture(telephone, "production-saisies-telephone", pleine_page=True)
 
     # Les saisies s'additionnent sans s'écraser.
     assert SaisieProduction.toutes_entreprises.filter(besoin=besoin).count() == 2
@@ -222,3 +233,4 @@ def test_22_15_16_plan_regroupe_et_fournees_cumulees(ouvrir, personne, entrepris
     expect(alerte).to_contain_text("Croissant (manque 70)")
     expect(responsable.locator("tr", has_text="Pain baguette")).to_contain_text("Manque 70")
     expect(responsable.locator("tr", has_text="Croissant")).to_contain_text("À lancer")
+    capture(responsable, "production-plan-manque", pleine_page=True)
