@@ -23,5 +23,8 @@ services:
   tunnel:
     image: cloudflare/cloudflared:2026.10.7
     command: tunnel --no-autoupdate --url http://web:8000
+    # Connexion lente ou coupée : cloudflared abandonne la demande d'adresse ; il est
+    # relancé jusqu'à l'obtenir (et après un redémarrage du poste).
+    restart: unless-stopped
     depends_on:
       - web
